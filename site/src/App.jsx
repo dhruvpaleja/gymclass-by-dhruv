@@ -63,7 +63,7 @@ function Nav() {
   }, []);
   return (
     <motion.header initial={{ opacity: 0, y: -10 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.8, ease }}
-      className={`fixed inset-x-0 top-0 z-50 transition-colors duration-300 ${scrolled ? "bg-bg/80 shadow-[0_1px_0_#e3e6ec] backdrop-blur-xl" : ""}`}>
+      className={`fixed inset-x-0 top-7 z-50 transition-colors duration-300 ${scrolled ? "bg-bg/80 shadow-[0_1px_0_#e3e6ec] backdrop-blur-xl" : ""}`}>
       <div className="mx-auto flex h-[68px] max-w-[1240px] items-center gap-8 px-5 sm:px-8">
         <a href="#top" className="flex items-center gap-2.5 font-display text-[22px] font-extrabold tracking-[-0.03em]">
           <img src="touch.png" alt="" width="36" height="36" className="h-9 w-9 rounded-[10px]" />Gym Class
@@ -362,10 +362,19 @@ function Me() {
   );
 }
 
+function ConceptStrip() {
+  return (
+    <div className="fixed inset-x-0 top-0 z-[60] flex h-7 items-center justify-center gap-1.5 border-b border-white/10 bg-[#0b0b0c] px-3 text-center text-[12px] leading-none text-white/80" style={{ fontFamily: "system-ui, sans-serif" }}>
+      <span>Concept by <a href="https://dhruvpaleja.vercel.app" className="text-white underline underline-offset-2">Dhruv Paleja</a> &middot; not Gym Class&rsquo;s official site</span>
+    </div>
+  );
+}
+
 export default function App() {
   useSmoothScroll();
   return (
     <>
+      <ConceptStrip />
       <Nav />
       <main>
         <Hero />
