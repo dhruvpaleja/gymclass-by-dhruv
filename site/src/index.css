@@ -1,0 +1,32 @@
+@import "tailwindcss";
+
+/* tokens from gymclass.com / play.gymclass.com computed styles */
+@theme {
+  --color-ink: #10131b;
+  --color-mu: #526078;
+  --color-bg: #f4f5f7;
+  --color-line: #e3e6ec;
+  --color-blue: #1960c9;
+  --color-sky: #3385e6;
+  --color-pale: #e3edfb;
+  --color-sun: #ffe19b;
+  --font-sans: "Plus Jakarta Sans", system-ui, sans-serif;
+  --font-display: "Kanit", "Plus Jakarta Sans", sans-serif;
+}
+
+html { background: var(--color-bg); }
+html.lenis, html.lenis body { height: auto; }
+.lenis.lenis-smooth { scroll-behavior: auto !important; }
+body { font-family: var(--font-sans); color: var(--color-ink); -webkit-font-smoothing: antialiased; overflow-x: hidden; }
+h1, h2, h3 { text-wrap: balance; }
+p { text-wrap: pretty; }
+::selection { background: var(--color-blue); color: #fff; }
+:focus-visible { outline: 3px solid var(--color-blue); outline-offset: 3px; border-radius: 10px; }
+.noscroll::-webkit-scrollbar { display: none; }
+.noscroll { scrollbar-width: none; }
+
+@keyframes ticker { to { transform: translateX(-50%); } }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: .001ms !important; animation-iteration-count: 1 !important; transition-duration: .001ms !important; }
+}

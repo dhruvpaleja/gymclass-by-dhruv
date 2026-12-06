@@ -1,0 +1,35 @@
+Gym Class: App Store listing draft (concept by Dhruv Paleja, not affiliated with IRL Studios)
+Draft: swap in the games the iOS app actually runs before you ship it.
+
+App name (30): Gym Class: Play with Friends
+Subtitle (30): Your crew's next favorite game
+
+Promotional text (170):
+New: quick games you play with your group, on your phone, in the browser and on Meta Quest.
+
+Description:
+Gym Class is where your group plays.
+
+Jump into quick games with your friends:
+- Credence: answer the question, then bet how sure you are.
+- Kart racing against your friends.
+- Drawing missions.
+- Stack it as high as it goes, and dodge the sweeper in Tumble.
+
+On Meta Quest, the same friends play basketball, baseball and football in VR.
+
+Still here from the companion app:
+- See when friends are online.
+- Spectate lobbies and capture clips.
+- Check your stats and manage private lobbies.
+
+Screenshots (2796 x 1290, landscape, in this order):
+1 gymclass-appstore-1-credence.png   "How sure are you? Bet on it."
+2 gymclass-appstore-2-kart.png       "Race your whole class."
+3 gymclass-appstore-3-drawback.png   "Your mission: draw a cat."
+4 gymclass-appstore-4-stack.png      "Stack it to the sky."
+5 gymclass-appstore-5-tumble.png     "Dodge the sweeper."
+6 gymclass-appstore-6-football.png   "Same friends, now in VR."
+
+App Preview: gymclass-app-preview-1920x886.mp4 (19.2 s, 30 fps, H.264, silent AAC track)
+Every frame comes from the gameplay clips on play.gymclass.com.

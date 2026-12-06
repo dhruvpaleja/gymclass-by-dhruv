@@ -1,0 +1,50 @@
+<!doctype html>
+<html><head><meta charset="utf-8">
+<link href="https://fonts.googleapis.com/css2?family=Kanit:wght@800;900&family=Plus+Jakarta+Sans:wght@500;600;700&display=swap" rel="stylesheet">
+<style>
+/* 1398 x 645 CSS px = 2796 x 1290 at 2x (App Store landscape 6.7") and 1920 x 886 at 1.3734x (App Preview) */
+*{box-sizing:border-box;margin:0}
+html,body{width:1398px;height:645px;overflow:hidden;background:transparent}
+.bg{position:absolute;inset:0;background:radial-gradient(120% 90% at 0% 0%,#5ba2f7 0%,#3385e6 38%,#1960c9 100%)}
+.dots{position:absolute;inset:0;background-image:radial-gradient(rgba(255,255,255,.13) 1.5px,transparent 1.6px);background-size:26px 26px;-webkit-mask:linear-gradient(90deg,#000,transparent 45%)}
+.copy{position:absolute;left:58px;top:0;bottom:0;width:430px;display:flex;flex-direction:column;justify-content:center;color:#fff}
+.brand{display:flex;align-items:center;gap:12px;font:700 20px "Plus Jakarta Sans";letter-spacing:-.01em;margin-bottom:30px}
+.brand img{width:44px;height:44px;border-radius:11px;background:#000}
+h1{font:900 66px/0.98 Kanit;letter-spacing:-.045em;text-wrap:balance}
+h1 b{font-weight:900;display:inline-block;background:#fff;color:#1960c9;padding:0 .14em;border-radius:.16em;margin-top:.06em}
+p{font:600 22px/1.4 "Plus Jakarta Sans";color:#dceaff;margin-top:22px;max-width:380px}
+.chips{display:flex;gap:8px;margin-top:28px}
+.chips span{font:700 14px "Plus Jakarta Sans";padding:8px 13px;border-radius:999px;background:rgba(255,255,255,.16);color:#fff}
+.dev{position:absolute;left:520px;top:58px;width:830px;height:529px;border-radius:52px;background:#0d0f14;box-shadow:0 40px 80px -30px rgba(6,24,60,.75),inset 0 0 0 2px #2a2f3a;transform:rotate(-2.5deg)}
+.scr{position:absolute;inset:14px;border-radius:40px;background:#000}
+body.mask *{visibility:hidden}body.mask{background:#000}body.mask .dev,body.mask .scr{visibility:visible;background:transparent;box-shadow:none}body.mask .scr{background:#fff}
+.notch{position:absolute;left:16px;top:50%;width:9px;height:96px;margin-top:-48px;border-radius:9px;background:#000}
+</style></head>
+<body>
+<div class="bg" id="bg"></div>
+<div class="dots"></div>
+<div class="copy">
+  <div class="brand"><img src="touch.png" alt="">Gym Class</div>
+  <h1 id="h"></h1>
+  <p id="p"></p>
+  <div class="chips" id="chips"></div>
+</div>
+<div class="dev" id="dev"><div class="scr"></div><div class="notch"></div></div>
+<script>
+const S = {
+  credence: ["How sure are you? <b>Bet on it.</b>", "Answer the question, then stake points on how sure you are."],
+  kart: ["Race your <b>whole class.</b>", "Kart racing against your friends."],
+  drawback: ["Your mission: <b>draw a cat.</b>", "Drawing missions you play with your group."],
+  stack: ["Stack it <b>to the sky.</b>", "How high can your tower go before it tips?"],
+  tumble: ["Dodge <b>the sweeper.</b>", "Stay on the platform while the bar swings round."],
+  football: ["Same friends, <b>now in VR.</b>", "Basketball, baseball and football on Meta Quest."],
+};
+const q = new URLSearchParams(location.search); const k = q.get("s") || "credence"; if (q.get("mask")) document.body.classList.add("mask");
+document.getElementById("h").innerHTML = S[k][0];
+document.getElementById("p").textContent = S[k][1];
+document.getElementById("chips").innerHTML = (k === "football" ? ["Meta Quest", "iOS", "Android"] : ["iOS", "Android", "Browser"]).map(x => `<span>${x}</span>`).join("");
+// screen = device inset 14px; expose its box (unrotated) for the compositor
+window.screenBox = { x: 520 + 14, y: 58 + 14, w: 830 - 28, h: 529 - 28, r: 40, rot: -2.5 };
+document.fonts.ready.then(() => { window.ready = true; });
+</script>
+</body></html>
